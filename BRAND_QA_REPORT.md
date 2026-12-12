@@ -20,7 +20,7 @@ Reviewed all 16 sitemap URLs in Chrome at 390px and 1440px, with additional menu
 - Production build, TypeScript, lint, static/icon checks and git diff whitespace checks: PASS.
 - Browser suite: all 51 cases validated. The initial full production run passed 43; all eight remaining cases passed after the counter correction and test-locator corrections. Test changes normalized canonical URL syntax, checked mobile-only controls at mobile widths and matched the service label including its required marker. The final rerun is in playwright-report/.
 - Eight automated WCAG A/AA accessibility scans across four page templates and two widths: no violations detected. This is automated coverage, not a complete accessibility certification.
-- Initial route sweep: no JavaScript exceptions, broken same-page anchors, duplicate IDs, failed loaded images or horizontal page overflow.
+- Initial route sweep: no JavaScript exceptions, broken same-page anchors, duplicate IDs, failed loaded images or horizontal page o`verflow.
 - WhatsApp was stubbed in the form test; no enquiry was sent. Map tile failures were simulated and the directions fallback remained available.
 
 ### Lighthouse mobile results
