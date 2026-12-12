@@ -8,13 +8,9 @@ function Count({ value }) {
   const ref = useRef(null);
   const active = useInView(ref, { once: true, amount: 0.2 });
   const reduced = useReducedMotion();
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
   useEffect(() => {
-    if (!active) return;
-    if (reduced) {
-      setN(value);
-      return;
-    }
+    if (!active || reduced) return;
     let raf;
     const start = performance.now();
     const tick = (now) => {
@@ -27,7 +23,7 @@ function Count({ value }) {
   }, [active, reduced, value]);
   return (
     <span ref={ref} className="tabular-nums">
-      {n}
+      {reduced ? value : n}
     </span>
   );
 }

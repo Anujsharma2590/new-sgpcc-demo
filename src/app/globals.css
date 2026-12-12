@@ -247,6 +247,14 @@ h4 {
     background: linear-gradient(135deg, #FBFAF7 0%, #FFF9E0 63%, #F7F0CC 100%)
 }
 
+.hero-chip {
+    animation: hero-chip-float 5.5s ease-in-out infinite
+}
+
+@keyframes hero-chip-float {
+    50% { transform: translateY(-7px) }
+}
+
 .marquee {
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent)

@@ -20,8 +20,8 @@ export async function generateMetadata({params}) {
   return {
     title: {absolute: title}, description: area.description,
     alternates: {canonical: url},
-    openGraph: {title, description: area.description, url},
-    twitter: {card: 'summary_large_image', title, description: area.description},
+    openGraph: {title, description: area.description, url, images: [{url: '/og-image.png', width: 1200, height: 630, alt: 'SGPCC building materials and industrial flooring'}]},
+    twitter: {card: 'summary_large_image', title, description: area.description, images: ['/og-image.png']},
   }
 }
 

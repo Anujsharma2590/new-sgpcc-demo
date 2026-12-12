@@ -1,5 +1,54 @@
 # SGPCC visual identity and QA notes
 
+## Local Chrome review ? 12 December 2026
+
+Reviewed all 16 sitemap URLs in Chrome at 390px and 1440px, with additional menu checks at 320, 390, 768, 1024 and 1440px. Manually reviewed 320px homepage, UltraTech and quotation-form screenshots. The development server on port 3001 was preserved; Lighthouse used a separate optimized production server on port 3002.
+
+### Changes
+
+- Location-page quote links now target the current page's form.
+- Mobile navigation overlays the page, scrolls within the viewport and leaves the fixed contact actions accessible. Existing outside-click/Escape dismissal, icons and transitions remain covered.
+- Quotation fields have unique labels, required-state announcements, linked error messages, length limits and stricter phone/service validation. Editing a prepared draft clears the stale handoff state. WhatsApp/email fallback instructions use customer-facing wording.
+- Gallery closes on the backdrop or Escape, restores focus, supports arrow keys and scrolls in short viewports.
+- Service pages show useful enquiry guidance instead of an internal TODO, and prioritize their hero image.
+- Service/location social cards include explicit images. Theme color uses the Next viewport export. Manifest icon paths use the tracked Icons folder's exact casing; this fixes production 404s masked by Windows development mode.
+- Hero copy is server-rendered immediately; decorative floating badges use CSS. Counters render consistent initial values for reduced-motion hydration.
+- Repaired lint with the native Next flat configuration and a compatible ESLint 9 dependency. Fixed exposed entity/effect errors without suppressing the rules.
+
+### Verification
+
+- Production build, TypeScript, lint, static/icon checks and git diff whitespace checks: PASS.
+- Browser suite: all 51 cases validated. The initial full production run passed 43; all eight remaining cases passed after the counter correction and test-locator corrections. Test changes normalized canonical URL syntax, checked mobile-only controls at mobile widths and matched the service label including its required marker. The final rerun is in playwright-report/.
+- Eight automated WCAG A/AA accessibility scans across four page templates and two widths: no violations detected. This is automated coverage, not a complete accessibility certification.
+- Initial route sweep: no JavaScript exceptions, broken same-page anchors, duplicate IDs, failed loaded images or horizontal page overflow.
+- WhatsApp was stubbed in the form test; no enquiry was sent. Map tile failures were simulated and the directions fallback remained available.
+
+### Lighthouse mobile results
+
+| Route | Performance | Accessibility | Best practices | SEO | LCP | Blocking time |
+|---|---:|---:|---:|---:|---:|---:|
+| / | 82 | 100 | 100 | 100 | 1.2 s | 700 ms |
+| /epoxy-pu-uncrete-flooring | 83 | 100 | 100 | 100 | 1.3 s | 690 ms |
+| /services/cement-rmc | 78 | 100 | 100 | 100 | 2.2 s | 910 ms |
+| /locations/bhiwadi | 81 | 100 | 100 | 100 | 1.0 s | 810 ms |
+
+All four final runs had zero cumulative layout shift and no Lighthouse run warnings. Reports use default Lighthouse simulated mobile settings and were run sequentially after browser tests/builds finished. Scores depend on local machine load and do not measure real-user Core Web Vitals or establish Google indexing/rankings. The exploratory baseline was recorded during other checks and is not a controlled before/after comparison.
+
+HTML/JSON reports and screenshots are in artifacts/audit/. Re-run with npm run qa:lighthouse; use QA_BASE_URL for the production address. The remaining performance opportunity is reducing startup JavaScript (approximately 134?146 KiB of estimated unused code) and hydration work. Shared form validation and animation bundles are candidates for measured deferred loading; Lighthouse also flags framework legacy polyfills.
+
+### Chrome MCP
+
+Chrome DevTools MCP 1.16.0 is registered globally on this Codex host with the documented Windows cmd.exe /c npx.cmd launcher, Windows environment paths, a 60-second startup timeout and 120-second tool timeout. It uses an isolated headless Chrome profile and disables usage statistics and CrUX lookups. A real MCP handshake, 37 discovered tools, local-page opening and performance trace were verified using the registered Windows launcher. The unthrottled desktop trace reported LCP 1,553 ms and CLS 0.00; it is separate from the simulated mobile Lighthouse measurements. The raw trace and MCP result are saved in artifacts/audit/chrome-trace.json.gz and artifacts/audit/mcp-performance.json. Restart the Codex extension/desktop client to load it into the client's tool list. Configuration is outside the repository; verify with codex mcp get chrome-devtools.
+
+References: [Codex MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), [Chrome DevTools Windows setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md#codex).
+
+### Remaining launch work
+
+The dependency audit also found existing critical/high advisories, including the pinned Next.js version and its dependencies. The dependency install still reported 12 advisories (7 moderate, 3 high, 2 critical) after the lint compatibility repair. These were recorded in artifacts/audit/dependency-findings.json; re-run npm audit for current details. A tested framework/dependency upgrade remains separate from these UI/SEO corrections. Search Console verification, verified business claims, exact map coordinates and genuine project imagery still require the underlying business evidence.
+
+---
+
+
 ## Literature revisions ? 20 October 2026
 
 Implemented the six-page literature revision in `src/`: title-case header tagline, three coloured statistics cards, ten prioritised service categories, clickable brand logos and the requested dealer/distributor heading, revised connected process cards and quote CTA, Manrope headings with Source Sans 3 body text, twelve supplied FAQs, updated locations heading, a major service areas section and four distinct location pages with canonical metadata and sitemap entries. Existing insulation and flooring routes remain available.

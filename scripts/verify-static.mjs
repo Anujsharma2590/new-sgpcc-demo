@@ -21,7 +21,7 @@ check(home.includes('publishedTestimonials'),'Review markup restricted to verifi
 check(/--color-ink:\s*#22254E/.test(read('src/app/globals.css')),'logo-derived token palette')
 check(srcImages.includes('/images/generated/')&&read('src/components/ui/StockImage.jsx').includes('onError'),'generated image fallback')
 check(read('src/components/Hero.jsx').includes('priority'),'priority hero image')
-for(const asset of ['public/logo.png','public/og-image.png','public/favicon.ico','public/apple-touch-icon.png','public/icons/icon-192.png','public/icons/icon-512.png','public/manifest.webmanifest','public/patterns/pinwheel-pattern.svg'])check(exists(asset),`brand asset ${asset}`)
+for(const asset of ['public/logo.png','public/og-image.png','public/favicon.ico','public/apple-touch-icon.png','public/Icons/icon-192.png','public/Icons/icon-512.png','public/manifest.webmanifest','public/patterns/pinwheel-pattern.svg'])check(exists(asset),`brand asset ${asset}`)
 for(const route of ['src/app/sitemap.js','src/app/robots.js','src/app/not-found.js','src/app/error.js','src/app/services/[slug]/page.js'])check(exists(route),`route ${route}`)
 const imageKeys=['construction','cement','steel','aac','plywood','chemicals','insulation','flooring','warehouse','foodPlant','heavyDuty','application','colourDetail']
 for(const key of imageKeys)check(new RegExp(`${key}:\\s*\\{\\s*src:`).test(srcImages),`illustration-backed image key ${key}`)

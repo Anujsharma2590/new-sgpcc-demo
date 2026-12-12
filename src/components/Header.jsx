@@ -15,14 +15,17 @@ function ServiceIcon({service}){
 }
 
 export default function Header(){
+ const pathname=usePathname()
+ return <HeaderNavigation key={pathname} pathname={pathname}/>
+}
+
+function HeaderNavigation({pathname}){
  const [open,setOpen]=useState(false),[servicesOpen,setServicesOpen]=useState(false)
  const headerRef=useRef(null),servicesRef=useRef(null),servicesButtonRef=useRef(null),mobileButtonRef=useRef(null)
  const reduced=useReducedMotion()
- const pathname=usePathname()
- const quoteHref=pathname===FLOORING_PATH?'#flooring-quote':pathname?.startsWith('/services/')?'#quote':'/#quote'
+ const quoteHref=pathname===FLOORING_PATH?'#flooring-quote':pathname?.startsWith('/services/')||pathname?.startsWith('/locations/')?'#quote':'/#quote'
  const transition={duration:reduced?0:.22,ease:[.22,1,.36,1]}
  const close=()=>{setOpen(false);setServicesOpen(false)}
- useEffect(()=>{setOpen(false);setServicesOpen(false)},[pathname])
  useEffect(()=>{
   const onPointerDown=e=>{
    if(!headerRef.current?.contains(e.target)){setOpen(false);setServicesOpen(false)}
@@ -64,8 +67,8 @@ export default function Header(){
  </motion.div>}</AnimatePresence></div>
  <Link className="nav-link" href="/#partners" onClick={close}>Brands</Link><Link className="nav-link" href="/#locations" onClick={close}>Locations</Link><Link className="nav-link" href="/#contact" onClick={close}>Contact</Link><Link href={quoteHref} onClick={close} className="btn-primary shrink-0">Request quote <ArrowUpRight size={17}/></Link></nav>
  <div className="flex shrink-0 gap-2 lg:hidden"><a href={`tel:${config.contacts.phones[0].number.replace(/\s/g,'')}`} className="icon-button border border-brand-border" aria-label="Call SGPCC sales"><Phone size={19}/></a><button ref={mobileButtonRef} aria-expanded={open} aria-controls="mobile-nav" aria-label={open?'Close menu':'Open menu'} onClick={()=>{setOpen(v=>!v);setServicesOpen(false)}} type="button" className="icon-button border border-brand-border">{open?<X size={23}/>:<Menu size={23}/>}</button></div></div>
- <AnimatePresence>{open&&<motion.div key="mobile-nav" initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} exit={{opacity:0,height:0}} transition={transition} className="overflow-hidden lg:hidden">
- <nav id="mobile-nav" aria-label="Mobile navigation" className="max-h-[calc(100dvh-78px)] overflow-y-auto overscroll-contain border-t border-brand-border bg-white px-4 pb-8 pt-3">
+ <AnimatePresence>{open&&<motion.div key="mobile-nav" initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} exit={{opacity:0,height:0}} transition={transition} className="absolute inset-x-0 top-full overflow-hidden shadow-xl lg:hidden">
+ <nav id="mobile-nav" aria-label="Mobile navigation" className="max-h-[calc(100dvh-158px)] overflow-y-auto overscroll-contain border-t border-brand-border bg-white px-4 pb-8 pt-3">
  <Link onClick={close} className="mobile-link" href="/">Home</Link><button type="button" onClick={()=>setServicesOpen(v=>!v)} aria-expanded={servicesOpen} aria-controls="mobile-services" className="mobile-link flex w-full items-center justify-between">Products & Services <ChevronDown size={17} aria-hidden="true" className={`transition-transform duration-200 motion-reduce:transition-none ${servicesOpen?'rotate-180':''}`}/></button>
  <AnimatePresence>{servicesOpen&&<motion.div id="mobile-services" key="mobile-services" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={transition} className="ml-2 overflow-hidden border-l-2 border-brand-yellow pl-2 sm:pl-3">
  <div className="grid gap-1 py-1 sm:grid-cols-2">{services.map(s=><Link key={s.slug} href={s.href} onClick={close} className="mobile-link gap-2.5 text-sm leading-5"><ServiceIcon service={s}/><span className="min-w-0">{s.title}</span></Link>)}</div><Link href="/#services" onClick={close} className="mobile-link justify-between text-sm text-brand-maroon">All services <ArrowUpRight size={17} aria-hidden="true"/></Link>
